@@ -1,0 +1,5 @@
+<ul class="facts">
+{%- for f in include.project.facts %}
+<li>{{ f.text | smartify }}{% if f.url %} <a href="{{ f.url }}">{{ f.proof }}</a>{% endif %}</li>
+{%- endfor %}
+</ul>

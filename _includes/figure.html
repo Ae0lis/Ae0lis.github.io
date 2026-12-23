@@ -1,0 +1,7 @@
+{%- assign src = '/assets/img/' | append: include.src | relative_url -%}
+<figure>
+<a href="{{ src }}"><img{% if include.class %} class="{{ include.class }}"{% endif %} src="{{ src }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" loading="lazy"></a>
+{%- if include.caption %}
+<figcaption>{{ include.caption | smartify }}</figcaption>
+{%- endif %}
+</figure>

@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{% assign me = site.data.profile -%}
+# {{ me.name }}
+
+> {{ me.description }}
+{% for t in me.intro %}
+{{ t }}
+{% endfor %}
+- {{ me.education }}
+{%- if me.email != "" %}
+- Email: {{ me.email }}
+{%- endif %}
+- GitHub: {{ me.github }}
+- LinkedIn: {{ me.linkedin }}
+- Resume: {{ me.resume | absolute_url }}
+
+## Projects
+{% assign list = site.projects | sort: "order" -%}
+{% for p in list %}
+### {{ p.title }}
+
+{{ p.tagline }} {{ p.organization }}, {{ p.date_range }}. {{ p.team }}
+
+Tools: {{ p.tech | join: ", " }}
+{% for f in p.facts %}
+- {{ f.text }}{% if f.url %} [{{ f.proof }}]({{ f.url }}){% endif %}
+{%- endfor %}
+{%- if p.repo %}
+- Repository: {{ p.repo }}
+{%- endif %}
+- Writeup: {{ p.url | absolute_url }}
+{% endfor %}

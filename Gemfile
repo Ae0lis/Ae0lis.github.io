@@ -1,18 +1,5 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'jekyll'
-
-group :jekyll_plugins do
-  gem 'jekyll-gist'
-  gem 'jekyll-paginate'
-  gem "jekyll-asciidoc"
-end
-
-gem 'asciidoctor', '~> 1.5.4'
-gem 'coderay', '1.1.1'
-gem "csv"
-gem "base64"
-gem "logger"
-gem "bigdecimal"
-
-
+gem "jekyll", "~> 4.4"
+gem "bigdecimal" # Liquid needs it on Ruby 3.4
+gem "webrick" # for `jekyll serve`

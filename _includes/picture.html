@@ -1,0 +1,3 @@
+{%- comment %} img: a file in assets/img with its size, alt text and (optionally) a 1200px copy for phones. {% endcomment -%}
+{%- assign base = '/assets/img/' | relative_url -%}
+<img src="{{ base }}{{ include.img.file }}"{% if include.img.small %} srcset="{{ base }}{{ include.img.small }} 1200w, {{ base }}{{ include.img.file }} {{ include.img.width }}w" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} width="{{ include.img.width }}" height="{{ include.img.height }}" alt="{{ include.img.alt | escape }}"{% if include.img.pixels %} class="px"{% endif %}{% if include.img.position %} style="object-position:{{ include.img.position }}"{% endif %} {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
