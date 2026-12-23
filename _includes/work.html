@@ -1,0 +1,4 @@
+{%- assign w = include.project -%}
+{%- assign text = w.facts | map: "text" | join: " " | prepend: " " | prepend: w.tagline -%}
+{%- assign proof = w.facts | map: "url" | compact -%}
+{ {%- if include.context %}"@context":"https://schema.org",{% endif %}"@type":"CreativeWork","name":{{ w.title | jsonify }},"url":{{ w.url | absolute_url | jsonify }},"description":{{ text | jsonify }},"creator":{"@type":"Person","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}},"keywords":{{ w.tech | join: ", " | jsonify }}{% if w.repo %},"isBasedOn":{{ w.repo | jsonify }}{% endif %}{% if proof.size > 0 %},"citation":{{ proof | jsonify }}{% endif %}}

@@ -1,0 +1,16 @@
+# The words on the home page. They also feed /llms.txt and the structured data.
+name: Ben Robison
+sub: UW Electrical & Computer Engineering, graduating June 2028
+intro:
+  - Hey there, I'm Ben! I build digital hardware and embedded systems, from synthesizable RTL through board-level integration and verification. I have a focus on FPGA work, but I'm interested in anything digital.
+  - In summer 2027, I'll be interning at Cadence as an applications engineer on the verification side. Long-term, I want to do treaty verification work for AI safety. Right now, though, I'm happy with just about any ASIC or FPGA design or verification work.
+description: Ben Robison is an Electrical and Computer Engineering student at the University of Washington, graduating June 2028, interested in ASIC and FPGA design and verification.
+education: BS in Electrical and Computer Engineering, University of Washington, expected June 2028. GPA 3.8.
+
+# Put your address between the quotes. The Email links stay hidden while this is empty.
+email: ""
+
+github: https://github.com/Ae0lis
+linkedin: https://linkedin.com/in/benprobison
+resume: /assets/docs/Ben_Robison_Resume.pdf
+skills: [SystemVerilog, VHDL, FPGA design, RTL verification, AXI4, APB, Avalon-MM, Embedded C, Full-custom layout]

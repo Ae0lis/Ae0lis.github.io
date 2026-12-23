@@ -1,30 +1,27 @@
 ---
-layout: project
 title: "Dancing with your Thumbs"
 tagline: "Four-lane input-synchronized rhythm game for the DE1-SoC."
-order: 2
-status: "complete"
-role: "RTL design + verification"
+order: 5
 organization: "UW coursework"
-date_range: "May 2026 - Jun 2026"
-tech:
-  - SystemVerilog
-  - ModelSim
-  - Quartus Prime
-  - FPGA
+date_range: "May 2026 – Jun 2026"
+team: "Solo project."
+tech: [SystemVerilog, ModelSim, Quartus Prime, FPGA]
 repo: "https://github.com/Ae0lis/dancing-with-your-thumbs"
-demo: ""
-thumb: "projects/dwyt/dwyt_hero.jpg"
-header_image: "projects/dwyt/dwyt_hero.jpg"
-placeholder_color: "#34598a"
-placeholder_label: "Rhythm game"
-featured: true
-category: "FPGA"
+image: { file: dwyt.jpg, small: dwyt-1200.jpg, width: 1400, height: 1750, position: "50% 12%", alt: "The rhythm game running on a DE1-SoC with a 16 by 16 LED matrix attached" }
+widget: game
+scripts: [rtl, game]
+facts:
+  - text: "I got it down to 330 ALUTs and 194 registers. That's roughly 35% smaller than my early attempts, and it has more features!"
+  - text: "Every row of every lane is its own FSM, and each one watches its neighbors to decide what to do next."
+    proof: source
+    url: "https://github.com/Ae0lis/dancing-with-your-thumbs/blob/5bd76c6fda3a9330af38f547aee2fc6fe978bb36/Dancing%20with%20your%20Thumbs/Light_Column.sv"
+  - text: "The course gave me the clock divider and the LED driver. The rest of the HDL is mine."
+    proof: README
+    url: "https://github.com/Ae0lis/dancing-with-your-thumbs/blob/5bd76c6fda3a9330af38f547aee2fc6fe978bb36/README.md"
+  - text: "The game on this site is a JavaScript port of that same SystemVerilog, register by register."
 ---
 
 Dancing with your Thumbs is a four-lane rhythm game I built in SystemVerilog and deployed on DE1-SoC's FPGA. This was a solo project that I designed to target a 16x16 LED matrix add-on for the FPGA, and it ran successfully on the physical hardware. It features four lanes, each of which generates notes at pseudorandom intervals. The notes travel up the lanes until they reach the top, and the player must attempt to press the corresponding button at the right time to score. Getting perfect timing awards two points, and being off by one row awards one. Pressing early or letting the note run off the top deducts two points. With four different difficulty settings and a point tracker that goes up to 9999, Dancing with your Thumbs provides a fun experience for a variety of skill levels.
-
-![The game being played](/images/projects/dwyt/dwyt_gif.gif)
 
 ## Context
 
@@ -38,7 +35,7 @@ I received two files from the course: the clock divider and the LED driver. Besi
 
 The game itself is made up of four lanes, each a chain of FSMs. Each individual row in a lane is a separate FSM, and the rows watch their neighbors to determine how to change on the next cycle. This means that while the bottom row has to contain logic for generating notes, the rest of the rows can just pass notes along! The top three rows of each lane are green, yellow, and green to signify their status as good, perfect, and good rows respectively. Notes appear as red lines that travel continuously up a lane. When a player scores, all of the top three rows will light up corresponding to their timing. If they got a good, all will go green, whereas on a perfect all go yellow.
 
-One of the core elements of this game is a special type of register known as a linear-feedback shift register (LFSR, for short). A maximal length LFSR will cycle every possible state except one in sequence. For example a 4-bit LFSR will cycle through 2^4-1 states. A deeper explanation can be found on [Wikipedia](https://en.wikipedia.org/wiki/Linear-feedback_shift_register), and the tutorial I personally used can be found [here](https://www.edn.com/tutorial-linear-feedback-shift-registers-lfsrs-part-1/). I used a 10-bit XNOR LFSR, meaning it cycles through 2^10 - 1 states with the one state missed being the state where all bits are 1.
+One of the core elements of this game is a special type of register known as a linear-feedback shift register (LFSR, for short). A maximal length LFSR will cycle every possible state except one in sequence. For example a 4-bit LFSR will cycle through 2<sup>4</sup>-1 states. A deeper explanation can be found on [Wikipedia](https://en.wikipedia.org/wiki/Linear-feedback_shift_register), and the tutorial I personally used can be found [here](https://www.edn.com/tutorial-linear-feedback-shift-registers-lfsrs-part-1/). I used a 10-bit XNOR LFSR, meaning it cycles through 2<sup>10</sup> - 1 states with the one state missed being the state where all bits are 1.
 
 LFSRs have a very specific feature that’s really useful for random generation. Due to how the register cycles through states, it produces a random-looking distribution. This means you can get pseudorandom number generation that you can use to drive gameplay mechanics! In the case of this game, each lane will roll a number every clock cycle via an LFSR. If that number is below a certain threshold, it will spawn a note. There are two important exceptions. The first is if a note already exists in that lane, as the game isn't built for multiple notes in one lane. The second is a bit trickier. When the player either scores or misses, no notes will spawn for the next game update. In addition, during the 'flash' animation for scoring good or perfect, no new notes will spawn. I found when playtesting early on that notes would often spawn in while my finger was still on the button, causing me to lose points unfairly, so I built this system to protect against that. I felt this was a better solution than just preventing spawns if the button was depressed as it prevented cheese strategies such as holding down all buttons except one to make the game much easier. 
 
@@ -46,7 +43,7 @@ The player can select from four different difficulty settings, which I've termed
 
 To prevent metastability, inputs are captured by a two-flip-flop synchronizer. The first flip-flop may go metastable temporarily, but the second will prevent that from messing with the rest of the circuit. Once the input is captured, it is held until the next game update to ensure that every button press is registered properly. This means that even if the player removes their finger early, the game will still recognize it as a press and score accordingly.
 
-![A block diagram of the architecture](/images/projects/dwyt/dwyt_diagram.png)
+{% include figure.html src="dwyt-diagram.png" width="1171" height="487" class="paper" alt="A block diagram of the architecture" %}
 
 ## Implementation Challenges
 
@@ -60,7 +57,7 @@ Incidentally, this helped resolve another major design issue - flashing. I wante
 
 The finished design met every required behavior, earned all functionality, creativity, size, and early-submission bonuses, and received the maximum available score of 138/100. The final synthesis used 330 combinational ALUTs and 194 registers, giving a course size of 524, and the design occupied 211 of the Cyclone V’s 32,070 ALMs. Verification relied heavily on module-level ModelSim waveform testbenches. I used these to check that each individual piece worked before integrating it into the design. I also created a full-design ModelSim testbench to make sure everything worked together before I tried it on hardware. Speaking of hardware, I've attached a video demo below. Everything worked the way it was intended to! I certainly had fun playing it, so I count this game as a success.
 
-<video controls muted width="970" src="/images/projects/dwyt/DWYT_demo.mp4"></video>
+{% include video.html name="dwyt-demo" %}
 
 ## What I'd improve
 

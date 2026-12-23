@@ -1,0 +1,34 @@
+---
+layout: default
+home: true
+body: home
+scripts: [rtl, photo, game, bus, gemm]
+---
+{%- assign me = site.data.profile -%}
+{%- assign list = site.projects | sort: "order" -%}
+<main style="--n:{{ list.size }}"><svg id="traces" aria-hidden="true"></svg>
+<section class="cover">
+<div class="stage"><div class="crop"><div class="in">
+<img src="{{ '/assets/img/live.jpg' | relative_url }}" srcset="{{ '/assets/img/live-1200.jpg' | relative_url }} 1200w, {{ '/assets/img/live.jpg' | relative_url }} 2000w" sizes="100vw" width="2000" height="1250" alt="My DE1-SoC from above, with its LED matrix" fetchpriority="high">
+<canvas id="led" role="img" aria-label="The LED matrix on the board, playing Dancing with your Thumbs"></canvas>
+</div></div>
+{% include keys.html %}
+<div class="score" role="img" aria-label="Score"><canvas id="seg"></canvas></div></div>
+<div class="who"><h1>{{ me.name }}</h1><p class="sub">{{ me.sub | escape }}</p>
+{%- for t in me.intro %}
+<p class="intro">{{ t | smartify }}</p>
+{%- endfor %}
+<nav class="links" aria-label="Contact"><a href="{{ me.github }}">GitHub</a><a href="{{ me.linkedin }}">LinkedIn</a>{% if me.email != "" %}<a href="mailto:{{ me.email }}">Email</a>{% endif %}<a href="{{ me.resume | relative_url }}">Resume</a></nav></div>
+</section>
+<section class="work">
+{%- for p in list %}
+<div class="item">
+{% if p.widget_on_home %}{% include {{ p.widget }}.html %}{% else %}<a class="shot" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include picture.html img=p.image %}</a>{% endif %}
+<h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+<p class="tagline">{{ p.tagline }}</p>
+{% include facts.html project=p %}
+</div>
+{%- endfor %}
+</section>
+</main>
+<footer class="plain"><a href="{{ '/llms.txt' | relative_url }}">This site as plain text</a></footer>

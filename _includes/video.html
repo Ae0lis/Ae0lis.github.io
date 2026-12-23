@@ -1,0 +1,6 @@
+<figure>
+<video controls muted playsinline preload="none" width="1280" height="720" poster="{{ '/assets/img/' | append: include.name | append: '-poster.jpg' | relative_url }}" src="{{ '/assets/video/' | append: include.name | append: '.mp4' | relative_url }}"></video>
+{%- if include.caption %}
+<figcaption>{{ include.caption | smartify }}</figcaption>
+{%- endif %}
+</figure>

@@ -1,0 +1,9 @@
+{%- assign g = site.data.gemm -%}
+<div class="array"><script type="application/json">{{ g | jsonify }}</script>
+<table aria-label="The 8 by 8 result matrix, one accumulator per cell"><thead><tr><th></th>{% for i in (1..8) %}<th class="b"></th>{% endfor %}</tr></thead><tbody>
+{%- for row in g.C %}
+<tr><th class="a"></th>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>
+{%- endfor %}
+</tbody></table>
+<div class="bar"><p class="say">All 64 outputs match!</p><button type="button">Run again</button></div></div>
+<p class="note">These are the same matrices I ran on the board, one cycle at a time. Click a cell to break its MAC!</p>

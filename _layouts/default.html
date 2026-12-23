@@ -1,26 +1,34 @@
----
-layout: compress
----
-<!doctype html>
-<html class="no-js" lang="{% if site.language == nil %}en{% else %}{{ site.language }}{% endif %}">
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
 <head>
-	{% include _head.html %}
+<meta charset="utf-8">
+<title>{% if page.home %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3d1a58">
+{%- assign desc = page.tagline | default: page.description | default: site.data.profile.description %}
+<meta name="description" content="{{ desc | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:type" content="{% if page.home %}profile{% else %}article{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.share | default: '/assets/img/og.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- if page.sitemap != false %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- endif %}
+<link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icon.png' | relative_url }}">
+<link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="This site as plain text">
+<link rel="preload" href="{{ '/assets/fonts/barlow-semi-condensed-600.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/barlow-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% include structured-data.html %}
+{%- for s in page.scripts %}
+<script defer src="{{ s | prepend: '/assets/js/' | append: '.js' | relative_url }}"></script>
+{%- endfor %}
 </head>
-<body id="top-of-page" class="{{ layout.format }}">
-	<a class="skip-link" href="#main-content">Skip to main content</a>
-
-	{% unless page.skip_boilerplate %}
-	{% include _navigation.html %}
-	{% endunless %}
-
-	<main id="main-content" tabindex="-1">
-		{{ content }}
-	</main>
-
-	{% unless page.skip_boilerplate %}
-	{% include _footer.html %}
-	{% endunless %}
-
-	{% include _footer_scripts.html %}
+<body class="{{ page.body | default: layout.body }}">
+{{ content }}
 </body>
 </html>
